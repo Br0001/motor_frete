@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor de Análise de Frete</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="12" width="4" height="6" rx="1" fill="#0e0f0e"/>
+      <rect x="8" y="7" width="4" height="11" rx="1" fill="#0e0f0e"/>
+      <rect x="14" y="3" width="4" height="15" rx="1" fill="#0e0f0e"/>
+    </svg>
+  </div>
+  <div>
+    <div class="logo-text">Motor de Frete</div>
+    <div class="logo-sub">Análise financeira de viagens</div>
+  </div>
+  <div class="header-badge">v1.0 · matemática pura</div>
+</header>
+
+<div class="main">
+  <p class="page-title">Módulo 01 — Core</p>
+  <h1 class="page-headline">Análise de <span>frete</span></h1>
+  <p class="page-desc">
+    Preencha os dados da viagem e descubra o lucro real antes de aceitar o frete.<br>
+    Sem IA, sem estimativas — apenas matemática.
+  </p>
+
+  <div class="card">
+    <p class="card-title">Dados da viagem</p>
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Valor do frete</label>
+        <div class="input-wrap has-prefix">
+          <span class="input-prefix">R$</span>
+          <input type="number" id="valor_frete" placeholder="5000.00" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Distância total</label>
+        <div class="input-wrap has-prefix">
+          <span class="input-prefix">km</span>
+          <input type="number" id="distancia_km" placeholder="1200" min="0" step="1" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Consumo do caminhão</label>
+        <div class="input-wrap has-prefix-wide">
+          <span class="input-prefix">km/L</span>
+          <input type="number" id="consumo_km_por_litro" placeholder="2.8" min="0.1" step="0.1" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Preço do diesel</label>
+        <div class="input-wrap has-prefix-wide">
+          <span class="input-prefix">R$/L</span>
+          <input type="number" id="preco_diesel" placeholder="6.20" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Pedágio total</label>
+        <div class="input-wrap has-prefix">
+          <span class="input-prefix">R$</span>
+          <input type="number" id="pedagio" placeholder="380.00" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Desgaste por km</label>
+        <div class="input-wrap has-prefix-wide">
+          <span class="input-prefix">R$/km</span>
+          <input type="number" id="custo_desgaste_km" placeholder="0.15" min="0" step="0.01" />
+        </div>
+      </div>
+
+      <div class="field" style="grid-column: 1 / -1;">
+        <label>Outros custos (alimentação, hospedagem etc.)</label>
+        <div class="input-wrap has-prefix">
+          <span class="input-prefix">R$</span>
+          <input type="number" id="outros_custos" placeholder="200.00" min="0" step="0.01" />
+        </div>
+      </div>
+
+    </div>
+    <button class="btn-calc" onclick="calcular()">Calcular análise do frete →</button>
+  </div>
+
+  <div id="resultado">
+    <div class="card">
+      <div class="placeholder">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="26" width="8" height="12" rx="2" fill="#f0efea"/>
+          <rect x="16" y="16" width="8" height="22" rx="2" fill="#f0efea"/>
+          <rect x="26" y="8" width="8" height="30" rx="2" fill="#f0efea"/>
+        </svg>
+        <p>Preencha os dados acima e clique em calcular</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Motor de Análise de Frete · <span>v1.0</span> · Lógica matemática pura · Sem IA
+</footer>
+
+<!-- Motor de cálculo -->
+<script src="motor.js"></script>
+
+<!-- Interface -->
+<script src="ui.js"></script>
+
+</body>
+</html>
